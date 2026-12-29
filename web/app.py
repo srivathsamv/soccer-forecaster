@@ -3,7 +3,6 @@ import pandas as pd
 import joblib as jl
 
 current_form = pd.read_csv("../web-data/current_form.csv", index_col="team")
-current_matches = pd.read_csv("../data/cleaned/current_season.csv")
 model = jl.load("../web-data/model.joblib")
 
 PremierLeagueTeams = pd.read_csv("../web-data/PremierLeague 2026-2027 Teams.csv")
@@ -39,10 +38,6 @@ st.subheader("Recent form (average of last 5 matches)")
 comparison = current_form.loc[[home_team, away_team]].T
 comparison.index = ["Goals scored", "Goals conceded", "Points", "Shots", "Shots on target"]
 st.table(comparison.style.format("{:.1f}"))
-
-latest = pd.to_datetime(current_matches["Date"]).max().strftime("%B %d, %Y")
-with open("../web-data/last_updated.txt", "w") as f:
-    f.write(latest)
 
 with open("../web-data/last_updated.txt") as f:
     last_updated = f.read()
